@@ -71,7 +71,8 @@ dotfiles/                     # stow packages -> ~
   git/      .gitconfig .gitignore_global
   iterm/    Library/Application Support/iTerm2/DynamicProfiles/dotfiles.json  (generated)
   zed/      .config/zed/settings.json
-  bat/ ipython/ bin/ (gwt, gclean)
+  claude/   .claude/CLAUDE.md  (only this file: the rest of ~/.claude has work settings and stays local)
+  bat/ ipython/ bin/ (gwt, gclean, claude-tab-title)
   vscode/   extensions.txt (installed by bootstrap)
 iterm/
   base.json                   # profile settings: font, keys, cursor, title, alerts, ...
