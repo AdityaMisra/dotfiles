@@ -21,9 +21,13 @@ _cached_init zoxide zoxide init zsh
 _cached_init atuin atuin init zsh --disable-up-arrow
 
 # nvm: lazy-load so it doesn't cost ~300ms at every shell start.
+# nvm.sh is in $NVM_DIR for the curl install, or in Homebrew's opt/ dir for `brew install nvm`
+# (then $NVM_DIR only holds the installed Node versions).
 export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
-if [[ -s "$NVM_DIR/nvm.sh" ]]; then
-  _nvm_lazy() { unfunction nvm node npm npx 2>/dev/null; source "$NVM_DIR/nvm.sh"; }
+_nvm_sh="$NVM_DIR/nvm.sh"
+[[ -s $_nvm_sh ]] || _nvm_sh="$HOMEBREW_PREFIX/opt/nvm/nvm.sh"
+if [[ -s $_nvm_sh ]]; then
+  _nvm_lazy() { unfunction nvm node npm npx 2>/dev/null; source "$_nvm_sh"; }
   for _c in nvm node npm npx; do eval "$_c() { _nvm_lazy; $_c \"\$@\" }"; done
   unset _c
 fi

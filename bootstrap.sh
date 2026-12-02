@@ -13,7 +13,7 @@
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
-PKGS=(zsh git starship atuin bat iterm bin ipython zed)
+PKGS=(zsh git starship atuin bat iterm bin ipython zed claude)
 BACKUP="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 PROFILES_JSON="$REPO/dotfiles/iterm/Library/Application Support/iTerm2/DynamicProfiles/dotfiles.json"
 STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles"

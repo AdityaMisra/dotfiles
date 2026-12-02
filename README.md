@@ -6,8 +6,6 @@ Every config file lives in this repo and is symlinked into `~`, so a new Mac is 
 Anyone can use it. The repo holds **no personal or employer details**: your name, email and work
 setup live in local files that are never committed (see [Your private files](#your-private-files)).
 
-A visual guide to every feature is in [`docs/guide.html`](docs/guide.html). Open it in a browser.
-
 ## On a new laptop
 
 1. **Sign in to the basics.** Connect to the internet and sign in to your Apple ID if you want App Store updates.
@@ -71,15 +69,14 @@ dotfiles/                     # stow packages -> ~
   git/      .gitconfig .gitignore_global
   iterm/    Library/Application Support/iTerm2/DynamicProfiles/dotfiles.json  (generated)
   zed/      .config/zed/settings.json
-  bat/ ipython/ bin/ (gwt, gclean)
+  claude/   .claude/CLAUDE.md  (only this file: the rest of ~/.claude has work settings and stays local)
+  bat/ ipython/ bin/ (gwt, gclean, claude-tab-title)
   vscode/   extensions.txt (installed by bootstrap)
 iterm/
   base.json                   # profile settings: font, keys, cursor, title, alerts, ...
   colors/*.itermcolors        # one theme each
   build-profiles.py           # base.json + colors -> dotfiles.json (and tells iTerm to reload)
-docs/guide.html               # visual guide to all features
-scripts/                      # gwt (git worktrees), gclean (delete merged branches)
-extras/                       # old full-laptop automation (Hammerspoon, launchd, ...) — not installed
+scripts/                      # gwt (git worktrees), gclean (delete merged branches), claude-tab-title (Claude hook)
 ```
 
 ## iTerm2
@@ -90,8 +87,11 @@ file that iTerm reads straight from the repo:
 - **Dotfiles** (default): JetBrains Mono Nerd Font 16, unlimited scrollback, mouse reporting, built-in shell integration, notification alerts for escape-sequence messages (used by Claude Code), and new tabs open in the same directory.
 - **Keys**: the Natural Text Editing preset. ⌥←/→ jumps by word, ⌘←/→ goes to the start or end of the line, ⌥⌫ and ⌘⌫ delete a word or the whole line. **Right ⌥ is Meta (Esc+)**. Left ⌥ is left alone so that ⌥-combinations like ⌥3 = `#` on UK and many European layouts still work.
 - **Cmd-click** a file path (or `path:line`) in any output, like a stack trace or Claude's reply, to open it in **Zed**.
-- **Tab title**: the repo name, or `repo ▸ cmd` while something runs (e.g. `dotfiles ▸ claude`).
-  To stop Claude Code overwriting it, set `CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1` in the `env` block of `~/.claude/settings.json`.
+- **Tab title**: the repo name, or `repo ▸ cmd` while something runs (e.g. `dotfiles ▸ make`).
+  While Claude Code runs it shows the session name: `dotfiles ▸ Fix nvm loading` (your `/rename` name, else Claude's auto title, else `claude`).
+  Two settings in `~/.claude/settings.json` (not managed by this repo):
+  - `CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1` in the `env` block, so Claude doesn't overwrite the title itself.
+  - `~/.local/bin/claude-tab-title` as a command hook on `SessionStart`, `UserPromptSubmit` and `Stop`.
 - **Cursor**: a thin vertical line (`Cursor Type` in `base.json`: 0 = underline, 1 = line, 2 = box).
 - **iTerm's Claude Code Workgroup** (Chat / Diff / Code Review peers) is *not* entered automatically, because its Chat session ignores this
   profile. Open it when you want it with **Shell → Workgroups → Claude Code**.
@@ -119,6 +119,7 @@ To change profile settings, edit `iterm/base.json` and re-run the script.
 | `z foo`, `zi` | zoxide: jump to a frequently used directory |
 | `Ctrl-X Ctrl-E` | Edit the current command in `$EDITOR` (Zed, then VS Code, then vim) |
 | `c`, `cr`, `cn` | `claude`, `claude --resume`, `claude --continue` |
+| `repos`, `a51` | cd to `~/Documents/repos` / `~/Documents/area51`. `~repos/…` and `~a51/…` work in any path (with Tab) |
 | `gwt add <branch>` | New git worktree in `../<repo>-<branch>`, to run another Claude session on its own branch. `gwt switch`, `gwt rm`, `gwt list`. |
 | `gclean` | Delete local branches already merged into the default branch (asks first) |
 | `l`, `ll`, `lt` | eza listings (icons, git status, tree) |

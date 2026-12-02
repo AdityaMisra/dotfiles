@@ -45,19 +45,34 @@ if [[ "$ITERM_PROFILE" == "Dotfiles" && -r "$_ITERM_THEME_FILE" ]]; then
 fi
 
 # Tab title: the current git repo name (or folder name outside a repo).
-#   "repo" at the prompt, "repo ▸ cmd" while a command runs (e.g. "dotfiles ▸ claude").
-# Sent as the iTerm user variable "title"; the Dotfiles profile's Custom Tab Title shows "\(user.title)".
+#   "repo" at the prompt, "repo ▸ cmd" while a command runs (e.g. "dotfiles ▸ make").
+#   While Claude Code runs, its hooks run claude-tab-title to show "repo ▸ <session name>";
+#   it reads the repo name from ITERM_TAB_REPO, exported here.
+# Sent two ways (claude-tab-title does the same; keep them in sync):
+#   - iTerm user variable "title", shown by the Dotfiles profile's Custom Tab Title "\(user.title)";
+#   - the standard tab-title code (OSC 1). iTerm doesn't redraw the tab when only the variable
+#     changes while a program runs, and OSC 1 from the shell replaces Claude's when Claude exits.
 # Claude Code is told not to set titles (CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1 in ~/.claude/settings.json).
-_iterm_repo=""
-_iterm_set_title() { printf '\e]1337;SetUserVar=title=%s\a' "$(print -rn -- "$1" | base64)"; }
+export ITERM_TAB_REPO=""
+_iterm_set_title() {
+  local t=${1//[[:cntrl:]]/}
+  printf '\e]1337;SetUserVar=title=%s\a\e]1;%s\a' "$(print -rn -- "$t" | base64)" "$t"
+}
 _iterm_precmd() {
   local top
-  if [[ $PWD == $HOME ]]; then _iterm_repo="~"
-  elif top=$(git rev-parse --show-toplevel 2>/dev/null); then _iterm_repo=${top:t}
-  else _iterm_repo=${PWD:t}; fi
-  _iterm_set_title "$_iterm_repo"
+  if [[ $PWD == $HOME ]]; then ITERM_TAB_REPO="~"
+  elif top=$(git rev-parse --show-toplevel 2>/dev/null); then ITERM_TAB_REPO=${top:t}
+  else ITERM_TAB_REPO=${PWD:t}; fi
+  _iterm_set_title "$ITERM_TAB_REPO"
 }
-_iterm_preexec() { local -a w=(${(z)1}); _iterm_set_title "$_iterm_repo ▸ ${w[1]:t}"; }
+_iterm_preexec() {
+  local -a w=(${(z)1}) x=(${(z)3})   # $1 = as typed, $3 = with aliases expanded (c → claude)
+  _iterm_set_title "$ITERM_TAB_REPO ▸ ${w[1]:t}"
+  # Claude Code draws on the alternate screen. When it exits, iTerm brings back the screen
+  # from before it started (old prompt, "Last login") and Claude prints its "Resume this
+  # session" line over it. Scroll that screen into scrollback first, so it comes back blank.
+  [[ ${x[1]:t} == claude ]] && print -n -- "${(pl:LINES::\n:)}"$'\e[H'
+}
 autoload -Uz add-zsh-hook
 add-zsh-hook precmd _iterm_precmd
 add-zsh-hook preexec _iterm_preexec

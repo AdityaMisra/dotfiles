@@ -78,7 +78,7 @@
   "_comment_triggers": "Empty on purpose. It overrides iTerm's Default profile, whose Claude Code Workgroup triggers would move Claude tabs into a separate 'Chat' session that ignores this profile. Enter the workgroup manually via Shell > Workgroups > Claude Code.",
   "Triggers": [],
   "_comment_cursor": "Cursor Type: 0 = underline, 1 = vertical bar (line), 2 = box",
-  "_comment_title": "Tab title = user.title, set by ~/.zsh/iterm.zsh: 'repo' at the prompt, 'repo ▸ cmd' while a command runs",
+  "_comment_title": "Tab title = user.title (plus OSC 1), set by ~/.zsh/iterm.zsh ('repo', 'repo ▸ cmd') and by the claude-tab-title hook ('repo ▸ <session name>')",
   "Use Custom Tab Title": true,
   "Custom Tab Title": "\\(user.title)"
 }

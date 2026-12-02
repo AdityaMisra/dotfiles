@@ -1,0 +1,39 @@
+#!/usr/bin/env zsh
+# usage: claude-tab-title        (run by Claude Code hooks; reads the hook JSON on stdin)
+#
+# Puts the Claude Code session name in the iTerm tab title: "repo ▸ <session name>".
+# The name is the one you set with /rename, else Claude's auto-generated title,
+# else just "claude" (a new session that has no name yet).
+# The shell sets the title back to "repo" when Claude exits (precmd in ~/.zsh/iterm.zsh).
+#
+# Hook it up in ~/.claude/settings.json for SessionStart, UserPromptSubmit and Stop:
+#   { "type": "command", "command": "~/.local/bin/claude-tab-title" }
+# end
+[[ $1 == (-h|--help) ]] && { sed -n '2,/^# end/{/^# end/d;s/^# \{0,1\}//;p;}' "$0"; exit 0; }
+[[ $TERM_PROGRAM == iTerm.app ]] || exit 0
+
+local transcript name tty pid=$PPID
+transcript=$(jq -r '.transcript_path // empty')
+
+# Session name: last /rename wins over the last auto title.
+if [[ -r $transcript ]]; then
+  name=$(grep -E '"type":"(custom|ai)-title"' "$transcript" |
+    jq -rs '(map(.customTitle // empty) | last) // (map(.aiTitle // empty) | last) // empty')
+fi
+
+# Hooks have no controlling terminal, so find the nearest parent (claude) that has one.
+for _ in {1..5}; do
+  tty=$(ps -o tty= -p $pid 2>/dev/null | tr -d ' ')
+  [[ -n $tty && $tty != '??' ]] && break
+  pid=$(ps -o ppid= -p $pid 2>/dev/null | tr -d ' ')
+  [[ -n $pid && $pid != (0|1) ]] || exit 0
+done
+[[ -w /dev/$tty ]] || exit 0
+
+# Repo label: exported by the shell's precmd (~/.zsh/iterm.zsh) before claude started.
+# Sent like _iterm_set_title there: the variable plus OSC 1 (iTerm only redraws the tab
+# for OSC 1 while claude runs).
+local title="${ITERM_TAB_REPO:-${PWD:t}} ▸ ${name:-claude}"
+title=${title//[[:cntrl:]]/}
+printf '\e]1337;SetUserVar=title=%s\a\e]1;%s\a' "$(print -rn -- "$title" | base64)" "$title" > /dev/$tty
+exit 0
