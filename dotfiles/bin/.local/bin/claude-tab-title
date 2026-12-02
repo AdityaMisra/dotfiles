@@ -39,5 +39,8 @@ for _ in {1..5}; do
 done
 [[ -w /dev/$tty ]] || exit 0
 
-printf '\e]1337;SetUserVar=title=%s\a' "$(print -rn -- "$repo ▸ $name" | base64)" > /dev/$tty
+# Same as _iterm_set_title in ~/.zsh/iterm.zsh: the variable plus OSC 1, because iTerm
+# only redraws the tab for OSC 1 while a program (claude) is running.
+local title="${${:-$repo ▸ $name}//[[:cntrl:]]/}"
+printf '\e]1337;SetUserVar=title=%s\a\e]1;%s\a' "$(print -rn -- "$title" | base64)" "$title" > /dev/$tty
 exit 0

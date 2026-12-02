@@ -50,7 +50,13 @@ fi
 # Sent as the iTerm user variable "title"; the Dotfiles profile's Custom Tab Title shows "\(user.title)".
 # Claude Code is told not to set titles (CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1 in ~/.claude/settings.json).
 _iterm_repo=""
-_iterm_set_title() { printf '\e]1337;SetUserVar=title=%s\a' "$(print -rn -- "$1" | base64)"; }
+# Also sent as the standard tab-title code (OSC 1): iTerm doesn't redraw the tab when only
+# the variable changes while a program runs, so claude-tab-title needs OSC 1, and the shell
+# must send it too so its title replaces Claude's when Claude exits. Keep both in sync.
+_iterm_set_title() {
+  local t=${1//[[:cntrl:]]/}
+  printf '\e]1337;SetUserVar=title=%s\a\e]1;%s\a' "$(print -rn -- "$t" | base64)" "$t"
+}
 _iterm_precmd() {
   local top
   if [[ $PWD == $HOME ]]; then _iterm_repo="~"
