@@ -45,7 +45,8 @@ if [[ "$ITERM_PROFILE" == "Dotfiles" && -r "$_ITERM_THEME_FILE" ]]; then
 fi
 
 # Tab title: the current git repo name (or folder name outside a repo).
-#   "repo" at the prompt, "repo ▸ cmd" while a command runs (e.g. "dotfiles ▸ claude").
+#   "repo" at the prompt, "repo ▸ cmd" while a command runs (e.g. "dotfiles ▸ make").
+#   While Claude Code runs, its hooks run claude-tab-title (~/.local/bin) to show "repo ▸ <session name>".
 # Sent as the iTerm user variable "title"; the Dotfiles profile's Custom Tab Title shows "\(user.title)".
 # Claude Code is told not to set titles (CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1 in ~/.claude/settings.json).
 _iterm_repo=""

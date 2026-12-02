@@ -124,7 +124,7 @@ Links open the file in this repo. Paths starting with <code>~</code> are in your
       <td>15 colour schemes. New tabs remember your choice, and the prompt, <code>bat</code> and git diffs follow it.</td>
       <td><a href="../iterm/colors/">iterm/colors/</a>, <a href="../dotfiles/zsh/.zsh/iterm.zsh">iterm.zsh</a></td></tr>
   <tr><td><b>Tab titles</b></td>
-      <td>Automatic: <code>dotfiles</code> at the prompt, <code>dotfiles ▸ claude</code> while running</td>
+      <td>Automatic: <code>dotfiles</code> at the prompt, <code>dotfiles ▸ make</code> while a command runs, <code>dotfiles ▸ Fix nvm loading</code> (the session name) while Claude runs</td>
       <td>Tell several Claude or terminal tabs apart at a glance.</td>
       <td><a href="../dotfiles/zsh/.zsh/iterm.zsh">iterm.zsh</a>, <a href="../iterm/base.json">base.json</a></td></tr>
   <tr><td><b>Cmd-click to open</b></td>
@@ -146,6 +146,10 @@ Links open the file in this repo. Paths starting with <code>~</code> are in your
   <tr><td><b>Claude shortcuts</b></td>
       <td><code>c</code> = claude, <code>cr</code> = resume, <code>cn</code> = continue</td>
       <td>Fewer keystrokes.</td>
+      <td><a href="../dotfiles/zsh/.zsh/aliases.zsh">aliases.zsh</a></td></tr>
+  <tr><td><b>Folder shortcuts</b></td>
+      <td><code>repos</code>, <code>a51</code>, or <code>~repos/…</code> / <code>~a51/…</code> in any path</td>
+      <td>Jump to your repos and area51 folders.</td>
       <td><a href="../dotfiles/zsh/.zsh/aliases.zsh">aliases.zsh</a></td></tr>
   <tr><td><b>Better git output</b></td>
       <td><code>git diff</code> / <code>git log -p</code> use <b>delta</b>. Aliases: <code>gs gd gds gl gb</code>.</td>
@@ -218,7 +222,12 @@ Links open the file in this repo. Paths starting with <code>~</code> are in your
   <div class="box"><b>Dotfiles profile</b>Custom Tab Title <code>\(user.title)</code></div><span class="arrow">→</span>
   <div class="box"><b>Tab</b>dotfiles ▸ claude</div>
 </div>
-<p>Claude Code is told not to set titles (<code>CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1</code>), so the repo name stays visible.</p>
+<div class="flow">
+  <div class="box"><b>Claude hook</b>SessionStart, UserPromptSubmit, Stop</div><span class="arrow">→ <code>claude-tab-title</code> reads the session name →</span>
+  <div class="box"><b>Tab</b>dotfiles ▸ Fix nvm loading</div>
+</div>
+<p>The name is your <code>/rename</code> name, else Claude's auto title, else <code>claude</code>. When Claude exits, the next prompt sets the title back to the repo name.
+Claude Code is told not to set titles itself (<code>CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1</code>).</p>
 
 <!-- ===================================================================== -->
 <h2 id="files">3. Files in the repo <span class="tag repo">in git</span></h2>
@@ -339,7 +348,7 @@ Links open the file in this repo. Paths starting with <code>~</code> are in your
   <tr><td>Repo-only git settings: hook path and no-reply email (<code>&lt;id&gt;+&lt;login&gt;@users.noreply.github.com</code>)</td><td>Protects the repo if you publish it</td><td><code>git config --unset core.hooksPath</code></td></tr>
   </tbody>
 </table>
-<p class="muted">Recommended Claude Code setting (in <code>~/.claude/settings.json</code>, not managed by this repo): <code>"env": { "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1" }</code>, so tab titles stay on the repo name.</p>
+<p class="muted">Recommended Claude Code setting (in <code>~/.claude/settings.json</code>, not managed by this repo): <code>"env": { "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1" }</code>, and <code>~/.local/bin/claude-tab-title</code> as a command hook on <code>SessionStart</code>, <code>UserPromptSubmit</code> and <code>Stop</code>, so the tab shows the repo and session name.</p>
 
 <!-- ===================================================================== -->
 <h2 id="new-laptop">7. On a new laptop</h2>

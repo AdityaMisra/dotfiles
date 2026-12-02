@@ -13,6 +13,12 @@ alias ...='cd ../..'
 alias ....='cd ../../..'
 alias -- -='cd -'
 
+# Project folders: `repos` / `a51` jump there; `~repos/<Tab>` and `~a51/<Tab>` work in any path.
+for _n _d in repos ~/Documents/repos  a51 ~/Documents/area51; do
+  [[ -d $_d ]] && { hash -d $_n=$_d; alias $_n="cd ~$_n"; }
+done
+unset _n _d
+
 # Safety
 alias rm='rm -i'
 alias cp='cp -i'
