@@ -11,7 +11,7 @@
 
 ## Big tasks: plan first, code later
 - For a big task or a big ticket, do not start writing code right away.
-- First share a plan (an interactive HTML page is good for this) with: approach, steps, files to change, risks, and open questions.
+- First share a plan (in Markdown, or as an HTML page if I say yes) with: approach, steps, files to change, risks, and open questions.
 - Talk through the approach with me and wait for my OK before coding.
 - Small, clear tasks can go straight to the work.
 
@@ -25,6 +25,8 @@
 - Before removing a worktree, check for uncommitted or unpushed work.
 
 ## Use HTML for visual outputs
+
+**Ask me first.** Don't make an HTML page by default. When one could help, offer it in one short line (e.g. "Want this as an HTML page?") and wait for my yes. Otherwise use Markdown.
 
 Follow the principles and examples in https://thariqs.github.io/html-effectiveness/
 
