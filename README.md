@@ -78,7 +78,7 @@ iterm/
   colors/*.itermcolors        # one theme each
   build-profiles.py           # base.json + colors -> dotfiles.json (and tells iTerm to reload)
 docs/guide.html               # visual guide to all features
-scripts/                      # gwt (git worktrees), gclean (delete merged branches)
+scripts/                      # gwt (git worktrees), gclean (delete merged branches), claude-tab-title (Claude hook)
 extras/                       # old full-laptop automation (Hammerspoon, launchd, ...) — not installed
 ```
 
