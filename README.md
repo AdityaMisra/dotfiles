@@ -6,8 +6,6 @@ Every config file lives in this repo and is symlinked into `~`, so a new Mac is 
 Anyone can use it. The repo holds **no personal or employer details**: your name, email and work
 setup live in local files that are never committed (see [Your private files](#your-private-files)).
 
-A visual guide to every feature is in [`docs/guide.html`](docs/guide.html). Open it in a browser.
-
 ## On a new laptop
 
 1. **Sign in to the basics.** Connect to the internet and sign in to your Apple ID if you want App Store updates.
@@ -78,9 +76,7 @@ iterm/
   base.json                   # profile settings: font, keys, cursor, title, alerts, ...
   colors/*.itermcolors        # one theme each
   build-profiles.py           # base.json + colors -> dotfiles.json (and tells iTerm to reload)
-docs/guide.html               # visual guide to all features
 scripts/                      # gwt (git worktrees), gclean (delete merged branches), claude-tab-title (Claude hook)
-extras/                       # old full-laptop automation (Hammerspoon, launchd, ...) — not installed
 ```
 
 ## iTerm2
