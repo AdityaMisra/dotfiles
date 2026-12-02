@@ -65,7 +65,14 @@ _iterm_precmd() {
   else ITERM_TAB_REPO=${PWD:t}; fi
   _iterm_set_title "$ITERM_TAB_REPO"
 }
-_iterm_preexec() { local -a w=(${(z)1}); _iterm_set_title "$ITERM_TAB_REPO ▸ ${w[1]:t}"; }
+_iterm_preexec() {
+  local -a w=(${(z)1}) x=(${(z)3})   # $1 = as typed, $3 = with aliases expanded (c → claude)
+  _iterm_set_title "$ITERM_TAB_REPO ▸ ${w[1]:t}"
+  # Claude Code draws on the alternate screen. When it exits, iTerm brings back the screen
+  # from before it started (old prompt, "Last login") and Claude prints its "Resume this
+  # session" line over it. Scroll that screen into scrollback first, so it comes back blank.
+  [[ ${x[1]:t} == claude ]] && print -n -- "${(pl:LINES::\n:)}"$'\e[H'
+}
 autoload -Uz add-zsh-hook
 add-zsh-hook precmd _iterm_precmd
 add-zsh-hook preexec _iterm_preexec
