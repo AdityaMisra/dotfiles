@@ -50,3 +50,8 @@ Details:
 ## Before saying "done"
 - Run the relevant tests / lint / build and show the command and its output.
 - If something could not be checked, say so clearly.
+
+## Work-only notes
+- Kept outside this public repo, in an untracked file (does nothing if missing):
+
+@~/.claude/work.md
