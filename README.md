@@ -100,7 +100,7 @@ file that iTerm reads straight from the repo:
 **Switching themes:** `theme` (fzf picker), `theme "TokyoNight Storm"`, `theme list`, `theme current`, `theme reset`.
 The default (before you pick one) is Catppuccin Mocha.
 The change applies to the current tab straight away, and new tabs remember it.
-Starship, bat and delta use ANSI colours, so they follow the theme.
+Starship and delta use ANSI colours, so they follow the theme. bat is fixed to Catppuccin Mocha (set `--theme="ansi"` in `dotfiles/bat/.config/bat/config` to make it follow too).
 
 **Adding a theme:** download a `.itermcolors` file from
 [iTerm2-Color-Schemes](https://github.com/mbadolato/iTerm2-Color-Schemes/tree/master/schemes)

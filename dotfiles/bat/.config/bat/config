@@ -4,7 +4,7 @@
 
 # Specify desired highlighting theme (e.g. "TwoDark"). Run `bat --list-themes`
 # for a list of all available themes
---theme="ansi"   # follow the iTerm theme
+--theme="Catppuccin Mocha"   # matches the default iTerm theme; use "ansi" to follow whatever `theme` picks
 
 # Show line numbers, Git modifications, file header and grid lines
 --style="numbers,changes,header,grid"
