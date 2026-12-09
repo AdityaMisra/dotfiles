@@ -37,6 +37,7 @@ brew "wget"
 # --- Dev tooling ------------------------------------------------------------------
 brew "awscli"
 brew "uv"                      # Python packages/tools (see uv-tools.txt)
+brew "nvm"                     # Node version manager (lazy-loaded in .zsh/tools.zsh)
 brew "ipython"                 # better Python REPL (config: dotfiles/ipython)
 brew "jira-cli"
 brew "googleworkspace-cli"     # gws: Google Docs/Sheets/Drive from the terminal
