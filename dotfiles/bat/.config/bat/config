@@ -6,8 +6,8 @@
 # for a list of all available themes
 --theme="ansi"   # follow the iTerm theme
 
-# Show line numbers, Git modifications and file header (but no grid)
---style="numbers,changes,header"
+# Show line numbers, Git modifications, file header and grid lines
+--style="numbers,changes,header,grid"
 
 # Enable this to use italic text on the terminal. This is not supported on all
 # terminal emulators (like tmux, by default):
