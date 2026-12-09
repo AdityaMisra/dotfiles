@@ -40,3 +40,11 @@ extract() {
 
 # Measure shell startup time
 zsh-bench() { local i; for i in {1..5}; do /usr/bin/time zsh -i -c exit; done; }
+
+# Coloured --help through bat.   help git   |   help git commit   |   help uv pip install
+# Uses --help, falls back to -h if that fails (e.g. tools with no long flag).
+help() {
+  (( $# )) || { echo "usage: help <command> [subcommand...]" >&2; return 1; }
+  (( $+commands[bat] )) || { "$@" --help; return; }
+  { "$@" --help 2>&1 || "$@" -h 2>&1 } | bat -l help -p
+}

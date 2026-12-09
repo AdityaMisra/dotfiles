@@ -31,3 +31,9 @@ if [[ -s $_nvm_sh ]]; then
   for _c in nvm node npm npx; do eval "$_c() { _nvm_lazy; $_c \"\$@\" }"; done
   unset _c
 fi
+
+# bat: coloured man pages. `col -bx` strips the bold/underline codes man prints on macOS.
+if (( $+commands[bat] )); then
+  export MANPAGER="sh -c 'col -bx | bat -l man -p'"
+  export MANROFFOPT="-c"
+fi
