@@ -27,7 +27,8 @@ export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
 _nvm_sh="$NVM_DIR/nvm.sh"
 [[ -s $_nvm_sh ]] || _nvm_sh="$HOMEBREW_PREFIX/opt/nvm/nvm.sh"
 if [[ -s $_nvm_sh ]]; then
-  _nvm_lazy() { unfunction nvm node npm npx 2>/dev/null; source "$_nvm_sh"; }
+  # Sourcing nvm.sh alone doesn't put a Node on PATH; `nvm use default` does.
+  _nvm_lazy() { unfunction nvm node npm npx 2>/dev/null; source "$_nvm_sh"; nvm use default >/dev/null 2>&1; }
   for _c in nvm node npm npx; do eval "$_c() { _nvm_lazy; $_c \"\$@\" }"; done
   unset _c
 fi
