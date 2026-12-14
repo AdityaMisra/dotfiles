@@ -246,7 +246,10 @@
         "Color Space": "sRGB",
         "Green Component": 0.8784,
         "Red Component": 0.9608
-      }
+      },
+      "Blend": 0.4497351839237057,
+      "Use Separate Colors for Light and Dark Mode": false,
+      "Show Rich Tab Content": false
     },
     {
       "Name": "Atom One Dark",
