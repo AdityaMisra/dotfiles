@@ -28,6 +28,25 @@ setup live in local files that are never committed (see [Your private files](#yo
    - `~/.config/dotfiles/forbidden-words`: words the commit check must block (employer name, internal hostnames).
 6. **Pick a theme:** run `theme`.
 
+### Already have some apps or configs?
+
+Bootstrap does not reinstall, re-download or upgrade what you already have. Run `./bootstrap.sh --dry-run` first to see exactly what it would do.
+
+| You already have | What bootstrap does |
+| --- | --- |
+| Homebrew, Xcode Command Line Tools | Uses them |
+| A Brewfile formula or cask | Skips it (`--no-upgrade`, so it is not upgraded either) |
+| An app in `/Applications` you installed by hand (Chrome, Slack, VS Code...) | Skips it (the dry run prints `skip <cask>`) |
+| A Java/Gradle version from `sdkman.txt`, a uv tool, a VS Code extension | Skips it |
+| `~/.zshrc`, `~/.gitconfig` or another file this repo manages | Moves it to `~/.dotfiles-backup/<timestamp>/`, then links the repo's version. Nothing is deleted: copy a file back from there to undo. |
+| `~/.zshrc.local`, `~/.workrc`, `~/.gitconfig.local` | Leaves them alone |
+
+Two things can still change: `brew` may update itself, and installing a *new* package can update a library it shares with what you have.
+
+**Don't want everything?** The Brewfile also installs AI CLIs (Claude Code, Copilot CLI, CodexBar), work apps (Slack, Zoom, OneNote, Google Drive, `awscli`, `jira-cli`, `gws`) and three Java versions plus Gradle (`sdkman.txt`, several GB).
+Before you run the bootstrap, put `#` in front of the lines you don't want (they're only commented out on this laptop, so don't commit that), or remove the packages later with `brew uninstall`.
+To only link the configs and install nothing, run `./bootstrap.sh --no-brew`.
+
 Re-run `./bootstrap.sh` at any time; it's safe. To update from GitHub: `./update.sh` (git pull + bootstrap).
 Edits to existing files apply immediately (they're symlinks); new files and new packages need the bootstrap run.
 
@@ -126,7 +145,8 @@ To change profile settings, edit `iterm/base.json` and re-run the script.
 | `gs gd gds gl gb` | git status / diff / staged diff / graph log / branches by date |
 
 History is kept in two places: zsh's own `~/.zsh_history` (200k entries, shared between tabs)
-and Atuin's SQLite database. Atuin sync is **off**, so history never leaves the machine.
+and Atuin's SQLite database. Atuin sync is **off**, so history never leaves the machine
+(Zed's telemetry is off too: no crash reports or usage data).
 Commands that start with a space aren't recorded, and commands that set a token, secret, password or API key
 (`export GITHUB_TOKEN=…`) are kept out of both histories.
 

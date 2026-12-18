@@ -19,6 +19,11 @@
     "show_branch_name": true,
     "show_branch_status_icon": true
   },
+  // Privacy: send no crash reports or usage data to Zed.
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false
+  },
   "helix_mode": false,
   "icon_theme": "Material Icon Theme",
   "project_panel": {
