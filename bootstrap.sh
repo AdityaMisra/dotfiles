@@ -4,6 +4,7 @@
 #   ./bootstrap.sh            install everything, link dotfiles, configure iTerm
 #   ./bootstrap.sh --no-brew  skip installs (relink + configure only)
 #   ./bootstrap.sh --dry-run  print what would happen, change nothing
+#                             (install stow first, `brew install stow`, to preview each link)
 #
 # Safe to re-run. Existing files that would be replaced are moved to
 # ~/.dotfiles-backup/<timestamp>/ first. Nothing personal is stored in this repo:
@@ -173,9 +174,14 @@ if (( BREW )); then
 fi
 
 # --- 4. Pre-flight: make sure linking will succeed BEFORE moving anything ----------
+# In a dry run, brew bundle didn't really run, so a missing tool is expected: just warn.
 for tool in stow jq; do
-  command -v "$tool" >/dev/null 2>&1 || {
-    warn "$tool is required but not installed. Run without --no-brew, or: brew install $tool"; exit 1; }
+  command -v "$tool" >/dev/null 2>&1 && continue
+  if (( DRY )); then
+    warn "$tool is not installed yet (a real run installs it via brew bundle; to preview with it now: brew install $tool)"
+  else
+    warn "$tool is required but not installed. Run without --no-brew, or: brew install $tool"; exit 1
+  fi
 done
 
 # --- 5. Back up anything stow would collide with ----------------------------------
@@ -199,7 +205,9 @@ done
 log "Linking dotfiles into ~ (stow: ${PKGS[*]})"
 # --no-folding: link files, never whole directories, so apps can't write into the repo.
 # .stow-local-ignore isn't needed: stow ignores .DS_Store etc. by default.
-if (( DRY )); then
+if (( DRY )) && ! command -v stow >/dev/null 2>&1; then
+  printf '    [dry] stow --no-folding --restow --dir=%s --target=%s %s\n' "$REPO/dotfiles" "$HOME" "${PKGS[*]}"
+elif (( DRY )); then
   stow -n -v --no-folding --restow --dir="$REPO/dotfiles" --target="$HOME" "${PKGS[@]}" 2>&1 |
     grep -vE '^(WARNING|UNLINK|LINK: .* \(reverts previous action\))' | sed 's/^/    [dry] /' || true
 else
