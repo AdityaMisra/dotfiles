@@ -21,6 +21,8 @@ setup live in local files that are never committed (see [Your private files](#yo
    ./bootstrap.sh             # does it (takes a while the first time)
    ```
    It asks for your git name and email once, and Homebrew may ask for your Mac password.
+
+   > **Prerequisite for a full preview:** the dry run installs nothing, so it can only list each file it would link if [GNU Stow](https://www.gnu.org/software/stow/) is already installed. If you have Homebrew, run `brew install stow` first. Without it, the dry run still works, but it shows a warning and one `stow` command instead of the full list. A real run installs `stow` for you.
 4. **Restart iTerm2** (Cmd-Q, then reopen it). It now uses the **Dotfiles** profile.
 5. **Add your private bits** (optional):
    - `~/.workrc`: your employer's shell setup (login helpers, internal CLIs, proxies).
