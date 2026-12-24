@@ -1,8 +1,8 @@
 # Starship prompt. Colours use ANSI names (red/green/blue/...) so they follow
 # whichever iTerm theme is active — switch with `theme`.
 #
-#  ~/D/projects/dotfiles   master !2 ?1   v3.12 (venv)                   took 4s  14:02
-#  ❯
+#  ~/D/projects/dotfiles   master !2 ?1   v3.12 (venv)
+#  ❯                                                               took 4s  14:02
 "$schema" = 'https://starship.rs/config-schema.json'
 
 add_newline = true
@@ -22,13 +22,17 @@ $rust\
 $docker_context\
 $kubernetes\
 $aws\
-$fill\
+$line_break\
+$character"""
+
+# Right side goes in zsh's RPROMPT (on the ❯ line), not padded with $fill on the
+# first line. A first line that fills the full width wraps when the window gets
+# narrower, and zsh then redraws in the wrong place, leaving old ❯ lines behind.
+right_format = """
 $status\
 $cmd_duration\
 $jobs\
-$time\
-$line_break\
-$character"""
+$time"""
 
 [directory]
 style = "bold blue"
@@ -104,9 +108,6 @@ detect_folders = ["k8s", "kubernetes", "helm", "charts"]
 symbol = " "
 style = "yellow"
 format = '[$symbol($profile)(\($region\))]($style) '
-
-[fill]
-symbol = " "
 
 [status]
 disabled = false

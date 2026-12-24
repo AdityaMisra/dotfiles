@@ -15,8 +15,11 @@
       "Horizontal Spacing": 1,
       "Vertical Spacing": 1.1,
       "Minimum Contrast": 0,
-      "Columns": 140,
-      "Rows": 38,
+      "Columns": 96,
+      "Rows": 26,
+      "Show Rich Tab Content": false,
+      "Use Separate Colors for Light and Dark Mode": false,
+      "Blend": 0.4497351839237057,
       "Unlimited Scrollback": true,
       "Custom Directory": "Recycle",
       "Close Sessions On End": true,
@@ -246,10 +249,7 @@
         "Color Space": "sRGB",
         "Green Component": 0.8784,
         "Red Component": 0.9608
-      },
-      "Blend": 0.4497351839237057,
-      "Use Separate Colors for Light and Dark Mode": false,
-      "Show Rich Tab Content": false
+      }
     },
     {
       "Name": "Atom One Dark",
