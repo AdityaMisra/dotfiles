@@ -62,7 +62,8 @@ Two things can still change: `brew` may update itself, and installing a *new* pa
 
 **Don't want everything?** The Brewfile also installs AI CLIs (Claude Code, Copilot CLI, CodexBar), work apps (Slack, Zoom, OneNote, Google Drive, `awscli`, `jira-cli`, `gws`) and three Java versions plus Gradle (`sdkman.txt`, several GB).
 Before you run the bootstrap, put `#` in front of the lines you don't want (they're only commented out on this laptop, so don't commit that), or remove the packages later with `brew uninstall`.
-To only link the configs and install nothing, run `./bootstrap.sh --no-brew`.
+The same goes for the macOS settings in `macos-defaults.txt`: they **replace** your current key repeat, trackpad, Finder and Dock settings. The dry run shows each one that would change, with its current value.
+To install nothing and only link the configs and apply settings, run `./bootstrap.sh --no-brew`.
 
 Re-run `./bootstrap.sh` at any time; it's safe. To update from GitHub: `./update.sh` (git pull + bootstrap).
 Edits to existing files apply immediately (they're symlinks); new files and new packages need the bootstrap run.
@@ -78,8 +79,9 @@ Edits to existing files apply immediately (they're symlinks); new files and new 
 | 5. Link | GNU Stow symlinks each `dotfiles/<pkg>/` into `~` (`--no-folding`, so files only, never whole folders) |
 | 6. Private files | Creates `~/.gitconfig.local` (asks for your name and email), `~/.zshrc.local` and `~/.workrc` if missing |
 | 7. iTerm2 | Sets **Dotfiles** as the default profile, allows clipboard access (lets terminal programs, including ones over SSH, write to your clipboard; needed for Claude Code `/copy`), and reloads the profiles. If iTerm is running, it reminds you to restart it. |
-| 8. Atuin | Imports your existing `~/.zsh_history` once |
-| 9. Repo guard | Turns on the commit hooks and sets this repo's commit email to your GitHub no-reply address (`<id>+<login>@users.noreply.github.com`, via `gh` if signed in) |
+| 8. macOS settings | Applies `macos-defaults.txt` (key repeat, tap to click, Finder, Dock). Settings that already match are left alone; if any changed, Finder and the Dock restart and it asks you to log out and back in. |
+| 9. Atuin | Imports your existing `~/.zsh_history` once |
+| 10. Repo guard | Turns on the commit hooks and sets this repo's commit email to your GitHub no-reply address (`<id>+<login>@users.noreply.github.com`, via `gh` if signed in) |
 
 ## Your private files
 
@@ -96,7 +98,7 @@ These are created on your machine and **never committed**:
 ## Layout
 
 ```
-bootstrap.sh  update.sh  Brewfile  sdkman.txt  uv-tools.txt
+bootstrap.sh  update.sh  Brewfile  sdkman.txt  uv-tools.txt  macos-defaults.txt
 dotfiles/                     # stow packages -> ~
   zsh/      .zshenv .zprofile .zshrc .zsh/{paths,options,history,completions,tools,
                                           aliases,functions,iterm,prompt,plugins}.zsh

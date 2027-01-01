@@ -269,14 +269,40 @@ if [[ -f "$PROFILES_JSON" ]]; then
   fi
 fi
 
-# --- 9. Atuin: import existing zsh history once ---------------------------------
+# --- 9. macOS settings ------------------------------------------------------------
+# macos-defaults.txt lines: <domain> <key> <type> <value> [currentHost]
+# Only writes values that differ, so a re-run changes nothing and doesn't restart Finder/Dock.
+changed=" "
+while read -r domain key type value host; do
+  args=(); [[ $host == currentHost ]] && args=(-currentHost)
+  want="$value"
+  if [[ $type == bool ]]; then
+    case "$value" in true) want=1 ;; false) want=0 ;; esac   # how `defaults read` prints them
+  fi
+  have="$(defaults ${args[@]+"${args[@]}"} read "$domain" "$key" 2>/dev/null || true)"
+  [[ $have == "$want" ]] && continue
+  log "macOS: $domain $key -> $value (was: ${have:-not set})"
+  if run defaults ${args[@]+"${args[@]}"} write "$domain" "$key" "-$type" "$value"; then
+    changed+="$domain "
+  else
+    warn "could not set $domain $key"
+  fi
+done < <(list_lines "$REPO/macos-defaults.txt")
+if [[ $changed != " " ]]; then
+  # Finder also reads AppleShowAllExtensions from NSGlobalDomain.
+  case "$changed" in *" com.apple.finder "*|*" NSGlobalDomain "*) run killall Finder || true ;; esac
+  case "$changed" in *" com.apple.dock "*) run killall Dock || true ;; esac
+  warn "macOS settings changed: log out and back in so the keyboard and trackpad ones take effect."
+fi
+
+# --- 10. Atuin: import existing zsh history once ---------------------------------
 marker="$STATE_DIR/atuin-imported-zsh"
 if command -v atuin >/dev/null 2>&1 && [[ ! -e "$marker" && -s "$HOME/.zsh_history" ]]; then
   log "atuin: importing ~/.zsh_history"
   run atuin import zsh && run mkdir -p "$STATE_DIR" && run touch "$marker"
 fi
 
-# --- 10. Protect this repo if you publish it --------------------------------------
+# --- 11. Protect this repo if you publish it --------------------------------------
 log "Repo guard: commit hooks (gitleaks + personal deny-list)"
 run git -C "$REPO" config core.hooksPath .githooks
 noreply_re='^[0-9]+\+[^@]+@users\.noreply\.github\.com$'
