@@ -1,0 +1,25 @@
+# macOS settings applied by bootstrap.sh: <domain> <key> <type> <value> [currentHost]
+#   type is bool, int, float or string. Settings that already match are left alone.
+#   Put `#` in front of the ones you don't want. Read one with: defaults read <domain> <key>
+
+# Keyboard: fast repeat, short delay (lower = faster; System Settings stops at 2 and 15)
+NSGlobalDomain KeyRepeat int 2
+NSGlobalDomain InitialKeyRepeat int 15
+
+# Trackpad: tap to click (built-in, Bluetooth, and the per-Mac copy), fastest tracking speed
+com.apple.AppleMultitouchTrackpad Clicking bool true
+com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking bool true
+NSGlobalDomain com.apple.mouse.tapBehavior int 2 currentHost
+NSGlobalDomain com.apple.trackpad.scaling float 3
+
+# Finder: show all file extensions, path bar, status bar; folders first
+NSGlobalDomain AppleShowAllExtensions bool true
+com.apple.finder ShowPathbar bool true
+com.apple.finder ShowStatusBar bool true
+com.apple.finder _FXSortFoldersFirst bool true
+
+# Dock: small icons that grow on hover, no recent apps
+com.apple.dock tilesize int 37
+com.apple.dock magnification bool true
+com.apple.dock largesize int 67
+com.apple.dock show-recents bool false
