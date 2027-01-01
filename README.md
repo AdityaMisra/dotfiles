@@ -28,7 +28,22 @@ setup live in local files that are never committed (see [Your private files](#yo
    - `~/.workrc`: your employer's shell setup (login helpers, internal CLIs, proxies).
    - `~/.zshrc.local`: machine-specific aliases, paths and tokens.
    - `~/.config/dotfiles/forbidden-words`: words the commit check must block (employer name, internal hostnames).
-6. **Pick a theme:** run `theme`.
+6. **Create an SSH key** (skip this if `ls ~/.ssh/*.pub` already shows one; each laptop gets its own key):
+   ```bash
+   ssh-keygen -t ed25519                                # press Enter for the default path, then set a passphrase
+   ssh-add --apple-use-keychain ~/.ssh/id_ed25519       # saves the passphrase in the macOS Keychain
+   pbcopy < ~/.ssh/id_ed25519.pub                       # copies the PUBLIC key
+   ```
+   Paste it into **GitHub → Settings → SSH and GPG keys → New SSH key**, then check it with `ssh -T git@github.com`.
+   To load the key automatically after a restart, add this to `~/.ssh/config`:
+   ```
+   Host *
+     AddKeysToAgent yes
+     UseKeychain yes
+     IdentityFile ~/.ssh/id_ed25519
+   ```
+   Never commit or share the private key (`~/.ssh/id_ed25519`, no `.pub`).
+7. **Pick a theme:** run `theme`.
 
 ### Already have some apps or configs?
 

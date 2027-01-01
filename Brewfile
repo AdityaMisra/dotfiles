@@ -51,6 +51,8 @@ cask "codexbar"                # AI usage meter in the menu bar
 cask "zed"
 cask "visual-studio-code"      # extensions: dotfiles/vscode/extensions.txt
 cask "sublime-text"
+cask "intellij-idea"           # open a folder with `idea .` (.zsh/functions.zsh)
+cask "postman"                 # API client
 cask "orbstack"                # Docker/Linux VMs
 
 # --- Apps ---------------------------------------------------------------------------
